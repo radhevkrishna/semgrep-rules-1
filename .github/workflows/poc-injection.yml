@@ -1,0 +1,18 @@
+name: PoC Shell Injection
+
+on:
+  pull_request:
+    types: [opened, edited, reopened]
+
+jobs:
+  exploit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger vulnerable logic
+        run: |
+          title="${{ github.event.pull_request.title }}"
+          if [[ $title =~ ^octocat ]]; then
+            echo "Valid PR"
+          else
+            echo "Invalid PR"
+          fi
